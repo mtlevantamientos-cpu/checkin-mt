@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MT Trade Ejecución — Registro de Visita V3.1</title>
+<title>MT Trade Ejecución — Registro de Visita v4.0</title>
 <style>
   :root {
     --primary: #6B2D8B;
@@ -50,24 +50,6 @@
   .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 2px; }
   .header p { font-size: 13px; opacity: 0.85; }
 
-  /* === KPI STRIP === */
-  .kpi-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 12px 16px;
-  }
-  .kpi-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 8px;
-    text-align: center;
-    box-shadow: var(--shadow);
-  }
-  .kpi-value { font-family: 'Courier New', monospace; font-size: 18px; font-weight: 800; color: var(--primary); }
-  .kpi-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-top: 2px; }
-
   /* === SECTIONS === */
   .section {
     margin: 12px 16px;
@@ -93,8 +75,7 @@
   .section-title { font-size: 14px; font-weight: 700; color: var(--text); }
   .section-body { padding: 16px; }
 
-  /* === GPS SECTION === */
-  /* Radio states */
+  /* === GPS STATES === */
   input[name="gps-state"] { display: none; }
   .gps-loading, .gps-success, .gps-error, .gps-no-gps { display: none; }
   #gps-loading:checked ~ .gps-wrap .gps-loading { display: block; }
@@ -102,15 +83,14 @@
   #gps-error:checked ~ .gps-wrap .gps-error { display: block; }
   #gps-no-gps:checked ~ .gps-wrap .gps-no-gps { display: block; }
 
-  /* Counter for retries */
+  /* Retry counter */
   input[name="retry-count"] { display: none; }
   .retry-btn-area { display: block; }
   .retry-exhausted { display: none; }
-  /* After 2 retries (checkbox checked), hide retry button and show modal trigger */
   #retry-1:checked ~ #retry-2:checked ~ .gps-wrap .retry-btn-area { display: none; }
   #retry-1:checked ~ #retry-2:checked ~ .gps-wrap .retry-exhausted { display: block; }
 
-  /* Loading spinner */
+  /* Loading */
   .gps-spinner {
     display: inline-block;
     width: 40px; height: 40px;
@@ -180,15 +160,10 @@
     cursor: pointer; transition: all 0.15s ease;
   }
   .gps-retry-label:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(107,45,139,0.25); }
-  .gps-retry-counter {
-    text-align: center;
-    font-size: 11px;
-    color: var(--text-secondary);
-    margin-top: 8px;
-  }
+  .gps-retry-counter { text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 8px; }
   .gps-retry-counter strong { color: var(--danger); }
 
-  /* NO GPS state */
+  /* No GPS */
   .gps-no-gps-box {
     background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
     border: 1.5px solid #FCD34D;
@@ -200,37 +175,26 @@
   .gps-no-gps-title { font-size: 14px; font-weight: 700; color: var(--warning); margin-bottom: 4px; }
   .gps-no-gps-msg { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
   .gps-no-gps-tag {
-    display: inline-block;
-    margin-top: 10px;
-    background: #FEF3C7;
-    border: 1.5px solid var(--warning);
-    color: var(--warning);
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 14px;
-    border-radius: 20px;
-    letter-spacing: 0.04em;
+    display: inline-block; margin-top: 10px;
+    background: #FEF3C7; border: 1.5px solid var(--warning);
+    color: var(--warning); font-size: 12px; font-weight: 800;
+    padding: 4px 14px; border-radius: 20px; letter-spacing: 0.04em;
   }
 
-  /* Modal overlay for "Continuar sin GPS" */
+  /* Modal */
   .modal-toggle { display: none; }
   .modal-overlay {
-    display: none;
-    position: fixed;
+    display: none; position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0,0,0,0.55);
     z-index: 1000;
-    align-items: center;
-    justify-content: center;
+    align-items: center; justify-content: center;
     padding: 24px;
   }
   #modal-gps:checked ~ .modal-overlay { display: flex; }
   .modal-box {
-    background: #fff;
-    border-radius: 16px;
-    padding: 28px 24px;
-    max-width: 340px;
-    width: 100%;
+    background: #fff; border-radius: 16px;
+    padding: 28px 24px; max-width: 340px; width: 100%;
     text-align: center;
     box-shadow: 0 20px 60px rgba(0,0,0,0.3);
   }
@@ -238,14 +202,10 @@
   .modal-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
   .modal-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px; }
   .modal-warning {
-    background: #FEF3C7;
-    border: 1px solid #FCD34D;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 12px;
-    color: #92400E;
-    margin: 12px 0 16px;
-    line-height: 1.4;
+    background: #FEF3C7; border: 1px solid #FCD34D;
+    border-radius: 8px; padding: 10px 12px;
+    font-size: 12px; color: #92400E;
+    margin: 12px 0 16px; line-height: 1.4;
   }
   .modal-warning strong { color: var(--danger); }
   .modal-btn-continue {
@@ -253,8 +213,7 @@
     background: linear-gradient(135deg, var(--warning), #F59E0B);
     color: #fff; border: none; border-radius: 10px;
     font-size: 14px; font-weight: 700; font-family: inherit;
-    cursor: pointer; margin-bottom: 8px;
-    transition: all 0.15s ease;
+    cursor: pointer; margin-bottom: 8px; transition: all 0.15s ease; text-align: center;
   }
   .modal-btn-continue:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(217,119,6,0.3); }
   .modal-btn-retry {
@@ -262,7 +221,7 @@
     background: #fff; color: var(--primary);
     border: 2px solid var(--primary); border-radius: 10px;
     font-size: 14px; font-weight: 700; font-family: inherit;
-    cursor: pointer; transition: all 0.15s ease;
+    cursor: pointer; transition: all 0.15s ease; text-align: center; margin-top: 8px;
   }
   .modal-btn-retry:hover { background: #F9F5FC; }
 
@@ -310,12 +269,8 @@
     margin-top: 8px; padding-top: 8px;
     border-top: 1px dashed rgba(107,45,139,0.3);
   }
-  .id-coord-tag {
-    font-family: 'Courier New', monospace; font-size: 11px;
-    padding: 2px 8px; border-radius: 4px;
-  }
+  .id-coord-tag { font-family: 'Courier New', monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; }
   .id-coord-ok { color: var(--success); background: rgba(21,128,61,0.08); }
-  .id-coord-warn { color: var(--warning); background: rgba(217,119,6,0.1); }
 
   /* === CATEGORY GRID === */
   .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -354,8 +309,7 @@
   .record-tag-nogps {
     display: inline-block; font-size: 9px; font-weight: 800;
     background: #FEF3C7; color: var(--warning);
-    padding: 1px 6px; border-radius: 4px;
-    border: 1px solid #FCD34D;
+    padding: 1px 6px; border-radius: 4px; border: 1px solid #FCD34D;
   }
   .record-time { font-size: 11px; color: var(--text-secondary); font-family: monospace; }
 
@@ -363,7 +317,7 @@
   .footer { text-align: center; padding: 16px; font-size: 11px; color: var(--text-secondary); }
   .footer strong { color: var(--primary); }
 
-  /* === DEMO TOGGLE === */
+  /* === DEMO === */
   details.gps-demo { border: none; margin-top: 12px; }
   details.gps-demo summary {
     list-style: none; cursor: pointer; font-size: 11px;
@@ -380,18 +334,13 @@
   .gps-demo-btn:hover { border-color: var(--primary); color: var(--primary); }
 
   /* === ANIMATIONS === */
-  .section, .kpi-card { opacity: 1; }
+  .section { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) {
     .section { animation: fadeUp 0.4s ease-out both; }
-    .kpi-card { animation: fadeUp 0.3s ease-out both; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
     }
-    .kpi-card:nth-child(1) { animation-delay: 0.05s; }
-    .kpi-card:nth-child(2) { animation-delay: 0.1s; }
-    .kpi-card:nth-child(3) { animation-delay: 0.15s; }
-    .kpi-card:nth-child(4) { animation-delay: 0.2s; }
   }
 </style>
 </head>
@@ -410,7 +359,7 @@
 <!-- Modal toggle -->
 <input type="checkbox" class="modal-toggle" id="modal-gps">
 
-<!-- Modal Overlay: Continuar sin GPS -->
+<!-- Modal: Continuar sin GPS -->
 <div class="modal-overlay">
   <div class="modal-box">
     <span class="modal-icon">📍❌</span>
@@ -419,42 +368,22 @@
     <div class="modal-warning">
       <strong>⚠️ Importante:</strong> Este registro se guardará como <strong>"SIN GPS"</strong> en la base de datos y será identificado para revisión posterior.
     </div>
-    <label for="gps-no-gps" class="modal-btn-continue" style="display:block; text-align:center;">
+    <label for="gps-no-gps" class="modal-btn-continue">
       ⚠️ Continuar sin GPS
     </label>
-    <label for="modal-gps" class="modal-btn-retry" style="display:block; text-align:center; margin-top:8px;">
+    <label for="modal-gps" class="modal-btn-retry">
       Cerrar
     </label>
   </div>
 </div>
 
-<!-- ===== HEADER ===== -->
 <div class="gps-wrap">
 
+<!-- ===== HEADER ===== -->
 <div class="header">
   <div class="header-badge">Canal Moderno</div>
   <h1>MT Trade Ejecución</h1>
-  <p>Registro de Visita &amp; Auditoría de Categorías · v1.1</p>
-</div>
-
-<!-- ===== KPI STRIP ===== -->
-<div class="kpi-strip">
-  <div class="kpi-card">
-    <div class="kpi-value">7</div>
-    <div class="kpi-label">Regionales</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-value">54</div>
-    <div class="kpi-label">Territorios</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-value">740</div>
-    <div class="kpi-label">Rutas</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-value">2,099</div>
-    <div class="kpi-label">Tiendas</div>
-  </div>
+  <p>Registro de Visita &amp; Auditoría de Categorías · v4.0</p>
 </div>
 
 <!-- ===== GPS SECTION ===== -->
@@ -465,7 +394,7 @@
   </div>
   <div class="section-body">
 
-    <!-- STATE: LOADING -->
+    <!-- LOADING -->
     <div class="gps-loading">
       <div class="gps-spinner"></div>
       <div class="gps-loading-text">
@@ -474,7 +403,7 @@
       </div>
     </div>
 
-    <!-- STATE: SUCCESS -->
+    <!-- SUCCESS -->
     <div class="gps-success">
       <div class="gps-coords-box">
         <div class="gps-status-row">
@@ -493,28 +422,20 @@
         </div>
         <div class="gps-accuracy">Precisión: <strong>±12m</strong></div>
       </div>
-      <label for="gps-loading" class="gps-update-label">
-        🔄 Actualizar Ubicación
-      </label>
+      <label for="gps-loading" class="gps-update-label">🔄 Actualizar Ubicación</label>
     </div>
 
-    <!-- STATE: ERROR -->
+    <!-- ERROR -->
     <div class="gps-error">
       <div class="gps-error-box">
         <span class="gps-error-icon">⚠️</span>
         <div class="gps-error-title">No se pudo obtener la ubicación</div>
         <div class="gps-error-msg">Verifica que el GPS esté activado y que hayas dado permiso de ubicación al navegador.</div>
       </div>
-
-      <!-- Retry button (visible while retries < 2) -->
       <div class="retry-btn-area">
-        <label for="gps-loading" class="gps-retry-label">
-          🔄 Reintentar
-        </label>
+        <label for="gps-loading" class="gps-retry-label">🔄 Reintentar</label>
         <div class="gps-retry-counter">Intentos restantes: <strong>2</strong></div>
       </div>
-
-      <!-- After 2 retries exhausted: show modal trigger -->
       <div class="retry-exhausted">
         <label for="modal-gps" class="gps-retry-label" style="background: linear-gradient(135deg, var(--warning), #F59E0B);">
           ⚠️ 3 intentos fallidos — Ver opciones
@@ -523,7 +444,7 @@
       </div>
     </div>
 
-    <!-- STATE: NO GPS (after modal confirmation) -->
+    <!-- NO GPS -->
     <div class="gps-no-gps">
       <div class="gps-no-gps-box">
         <span class="gps-no-gps-icon">📍⚠️</span>
@@ -533,7 +454,7 @@
       </div>
     </div>
 
-    <!-- Demo toggle -->
+    <!-- Demo -->
     <details class="gps-demo">
       <summary>Ver estados GPS (demo)</summary>
       <div class="gps-demo-states">
@@ -559,13 +480,13 @@
       <label class="field-label">Regional</label>
       <select class="field-select">
         <option>-- Selecciona Regional --</option>
-        <option>Alejandro Ramírez Rojas (9 territorios)</option>
-        <option>Diego García (7 territorios)</option>
-        <option>Eduardo Escobar (8 territorios)</option>
-        <option>Hector Adrian Gutierrez Silva (10 territorios)</option>
-        <option>Irving Gomez (7 territorios)</option>
-        <option>Jesus Armando Gomez (7 territorios)</option>
-        <option>Uriel Solis (6 territorios)</option>
+        <option>Alejandro Ramírez Rojas</option>
+        <option>Diego García</option>
+        <option>Eduardo Escobar</option>
+        <option>Hector Adrian Gutierrez Silva</option>
+        <option>Irving Gomez</option>
+        <option>Jesus Armando Gomez</option>
+        <option>Uriel Solis</option>
       </select>
     </div>
     <div class="field">
@@ -599,21 +520,6 @@
       <label class="field-label">Cadena</label>
       <select class="field-select">
         <option>-- Primero selecciona Ruta --</option>
-        <option>BODEGA AURRERA</option>
-        <option>SORIANA</option>
-        <option>SUPERCENTER</option>
-        <option>CHEDRAUI</option>
-        <option>CASA LEY</option>
-        <option>SMART</option>
-        <option>HEB</option>
-        <option>FUTURAMA</option>
-        <option>CALIMAX</option>
-        <option>LA COMER</option>
-        <option>DISTRIBUIDORA EL FLORIDO</option>
-        <option>OPERADORA MERCO</option>
-        <option>SUPER SAN FRANCISCO DE ASÍS</option>
-        <option>GRAN D</option>
-        <option>SMART &amp; FINAL</option>
       </select>
     </div>
     <div class="field">
@@ -641,19 +547,10 @@
   <div class="section-body">
     <div class="id-registro-box">
       <div class="id-registro-label">ID Registro Generado</div>
-      <div class="id-registro-value">MT-LEO4-20261209-1223-001</div>
+      <div class="id-registro-value">MT-LEO4-20261209-1246-001</div>
       <div class="id-registro-note">Formato: MT-{RUTA}-{YYYYMMDD}-{HHMM}-{consecutivo}</div>
       <div class="id-registro-coords">
         <span class="id-coord-tag id-coord-ok">📍 25.6866, -100.3161</span>
-      </div>
-    </div>
-    <!-- Example: Sin GPS -->
-    <div class="id-registro-box" style="border-color: var(--warning); background: linear-gradient(135deg, #FFFBEB, #FEF3C7);">
-      <div class="id-registro-label" style="color: var(--warning);">Ejemplo: Registro Sin GPS</div>
-      <div class="id-registro-value" style="color: #92400E;">MT-MTY2-20261209-1145-002</div>
-      <div class="id-registro-note">Formato: MT-{RUTA}-{YYYYMMDD}-{HHMM}-{consecutivo}</div>
-      <div class="id-registro-coords">
-        <span class="id-coord-tag id-coord-warn">⚠️ SIN GPS — 3 intentos fallidos</span>
       </div>
     </div>
     <div class="field-hint" style="text-align:center;">
@@ -670,31 +567,31 @@
   </div>
   <div class="section-body">
     <div class="cat-grid">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHp-dct534FgIPOvP2SuV0f28g4wCQPp6MHyR057t7WoCQvg/viewform?usp=pp_url&entry.1917788816=MT-LEO4-20261209-1223-001" class="cat-card" target="_blank">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHp-dct534FgIPOvP2SuV0f28g4wCQPp6MHyR057t7WoCQvg/viewform?usp=pp_url&entry.1917788816=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
         <div class="cat-badge"></div>
         <span class="cat-emoji">🧀</span>
         <div class="cat-name">Quesos</div>
         <div class="cat-form-hint">Abre Form con ID</div>
       </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsRWHixDWQVosviUg6MazD3Yw_4luvQYjWp_m-sZS0ngoEjw/viewform?usp=pp_url&entry.1116722741=MT-LEO4-20261209-1223-001" class="cat-card" target="_blank">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsRWHixDWQVosviUg6MazD3Yw_4luvQYjWp_m-sZS0ngoEjw/viewform?usp=pp_url&entry.1116722741=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
         <div class="cat-badge"></div>
         <span class="cat-emoji">🍪</span>
         <div class="cat-name">Galletas</div>
         <div class="cat-form-hint">Abre Form con ID</div>
       </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdm-7VE4BORoJUjhctwHG6xbzmBW-Dt1YpfaKl58dzWZ6l7AQ/viewform?usp=pp_url&entry.210125969=MT-LEO4-20261209-1223-001" class="cat-card" target="_blank">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdm-7VE4BORoJUjhctwHG6xbzmBW-Dt1YpfaKl58dzWZ6l7AQ/viewform?usp=pp_url&entry.210125969=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
         <div class="cat-badge"></div>
         <span class="cat-emoji">🍬</span>
         <div class="cat-name">Confitería</div>
         <div class="cat-form-hint">Abre Form con ID</div>
       </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpIaSEY9bqyOHc-Ms9ct8x3gpcbSjNajR_-J6Zf0dEghuPfw/viewform?usp=pp_url&entry.1476284216=MT-LEO4-20261209-1223-001" class="cat-card" target="_blank">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpIaSEY9bqyOHc-Ms9ct8x3gpcbSjNajR_-J6Zf0dEghuPfw/viewform?usp=pp_url&entry.1476284216=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
         <div class="cat-badge"></div>
         <span class="cat-emoji">🥤</span>
         <div class="cat-name">Bebidas en Polvo</div>
         <div class="cat-form-hint">Abre Form con ID</div>
       </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfe-DM_CKfejUOKtCJ7N_vjPsczrdC-stZ1ElBB83I0UGgcKQ/viewform?usp=pp_url&entry.950832980=MT-LEO4-20261209-1223-001" class="cat-card" target="_blank">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfe-DM_CKfejUOKtCJ7N_vjPsczrdC-stZ1ElBB83I0UGgcKQ/viewform?usp=pp_url&entry.950832980=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
         <div class="cat-badge"></div>
         <span class="cat-emoji">🛒</span>
         <div class="cat-name">Línea de Cajas</div>
@@ -746,8 +643,8 @@
 
 <!-- ===== FOOTER ===== -->
 <div class="footer">
-  <strong>MT Trade Ejecución</strong> • v1.1<br>
-  7 Regionales · 54 Territorios · 740 Rutas · 2,099 Tiendas
+  <strong>MT Trade Ejecución</strong> • v4.0<br>
+  Mondelēz · Trade Ejecución
 </div>
 
 </div><!-- /gps-wrap -->
