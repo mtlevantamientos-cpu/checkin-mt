@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MT Trade Ejecución — Registro de Visita v4.0</title>
+<title>MT Trade Ejecución — Registro de Visita v5.0</title>
 <style>
   :root {
     --primary: #6B2D8B;
@@ -75,156 +75,6 @@
   .section-title { font-size: 14px; font-weight: 700; color: var(--text); }
   .section-body { padding: 16px; }
 
-  /* === GPS STATES === */
-  input[name="gps-state"] { display: none; }
-  .gps-loading, .gps-success, .gps-error, .gps-no-gps { display: none; }
-  #gps-loading:checked ~ .gps-wrap .gps-loading { display: block; }
-  #gps-success:checked ~ .gps-wrap .gps-success { display: block; }
-  #gps-error:checked ~ .gps-wrap .gps-error { display: block; }
-  #gps-no-gps:checked ~ .gps-wrap .gps-no-gps { display: block; }
-
-  /* Retry counter */
-  input[name="retry-count"] { display: none; }
-  .retry-btn-area { display: block; }
-  .retry-exhausted { display: none; }
-  #retry-1:checked ~ #retry-2:checked ~ .gps-wrap .retry-btn-area { display: none; }
-  #retry-1:checked ~ #retry-2:checked ~ .gps-wrap .retry-exhausted { display: block; }
-
-  /* Loading */
-  .gps-spinner {
-    display: inline-block;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    border: 3px solid #E8D5F5;
-    border-top-color: var(--primary);
-    margin-bottom: 10px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .gps-spinner { animation: spin 1s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-  }
-  .gps-loading { text-align: center; padding: 8px 0; }
-  .gps-loading-text { font-size: 13px; color: var(--text-secondary); }
-  .gps-loading-text strong { color: var(--primary); display: block; margin-bottom: 2px; font-size: 14px; }
-
-  /* Success */
-  .gps-coords-box {
-    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
-    border: 1.5px solid #86EFAC;
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .gps-status-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .gps-check {
-    width: 24px; height: 24px;
-    background: var(--success); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 13px; flex-shrink: 0;
-  }
-  .gps-status-text { font-size: 14px; font-weight: 700; color: var(--success); }
-  .gps-coords-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .gps-coord-item { background: rgba(255,255,255,0.7); border-radius: 6px; padding: 8px 10px; }
-  .gps-coord-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 2px; }
-  .gps-coord-value { font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; color: var(--text); }
-  .gps-accuracy { text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 8px; }
-  .gps-accuracy strong { color: var(--success); }
-  .gps-update-label {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; padding: 10px;
-    background: #fff; color: var(--primary);
-    border: 2px solid var(--primary); border-radius: 10px;
-    font-size: 13px; font-weight: 700; font-family: inherit;
-    cursor: pointer; transition: all 0.15s ease;
-  }
-  .gps-update-label:hover { background: #F9F5FC; transform: translateY(-1px); }
-
-  /* Error */
-  .gps-error-box {
-    background: linear-gradient(135deg, #FEF2F2, #FECACA);
-    border: 1.5px solid #FCA5A5;
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  .gps-error-icon { font-size: 28px; margin-bottom: 6px; display: block; }
-  .gps-error-title { font-size: 14px; font-weight: 700; color: var(--danger); margin-bottom: 4px; }
-  .gps-error-msg { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
-  .gps-retry-label {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; padding: 12px;
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
-    color: #fff; border: none; border-radius: 10px;
-    font-size: 14px; font-weight: 700; font-family: inherit;
-    cursor: pointer; transition: all 0.15s ease;
-  }
-  .gps-retry-label:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(107,45,139,0.25); }
-  .gps-retry-counter { text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 8px; }
-  .gps-retry-counter strong { color: var(--danger); }
-
-  /* No GPS */
-  .gps-no-gps-box {
-    background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
-    border: 1.5px solid #FCD34D;
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
-  }
-  .gps-no-gps-icon { font-size: 28px; margin-bottom: 6px; display: block; }
-  .gps-no-gps-title { font-size: 14px; font-weight: 700; color: var(--warning); margin-bottom: 4px; }
-  .gps-no-gps-msg { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
-  .gps-no-gps-tag {
-    display: inline-block; margin-top: 10px;
-    background: #FEF3C7; border: 1.5px solid var(--warning);
-    color: var(--warning); font-size: 12px; font-weight: 800;
-    padding: 4px 14px; border-radius: 20px; letter-spacing: 0.04em;
-  }
-
-  /* Modal */
-  .modal-toggle { display: none; }
-  .modal-overlay {
-    display: none; position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.55);
-    z-index: 1000;
-    align-items: center; justify-content: center;
-    padding: 24px;
-  }
-  #modal-gps:checked ~ .modal-overlay { display: flex; }
-  .modal-box {
-    background: #fff; border-radius: 16px;
-    padding: 28px 24px; max-width: 340px; width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  }
-  .modal-icon { font-size: 48px; margin-bottom: 12px; display: block; }
-  .modal-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
-  .modal-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px; }
-  .modal-warning {
-    background: #FEF3C7; border: 1px solid #FCD34D;
-    border-radius: 8px; padding: 10px 12px;
-    font-size: 12px; color: #92400E;
-    margin: 12px 0 16px; line-height: 1.4;
-  }
-  .modal-warning strong { color: var(--danger); }
-  .modal-btn-continue {
-    display: block; width: 100%; padding: 12px;
-    background: linear-gradient(135deg, var(--warning), #F59E0B);
-    color: #fff; border: none; border-radius: 10px;
-    font-size: 14px; font-weight: 700; font-family: inherit;
-    cursor: pointer; margin-bottom: 8px; transition: all 0.15s ease; text-align: center;
-  }
-  .modal-btn-continue:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(217,119,6,0.3); }
-  .modal-btn-retry {
-    display: block; width: 100%; padding: 12px;
-    background: #fff; color: var(--primary);
-    border: 2px solid var(--primary); border-radius: 10px;
-    font-size: 14px; font-weight: 700; font-family: inherit;
-    cursor: pointer; transition: all 0.15s ease; text-align: center; margin-top: 8px;
-  }
-  .modal-btn-retry:hover { background: #F9F5FC; }
-
   /* === FORM FIELDS === */
   .field { margin-bottom: 14px; }
   .field:last-child { margin-bottom: 0; }
@@ -250,16 +100,98 @@
     outline: none; border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(107,45,139,0.12);
   }
+  .field-select:disabled, .field-input:disabled {
+    background: #F5F5F5; color: #999; cursor: not-allowed;
+  }
   .field-hint { font-size: 11px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* === GPS === */
+  .gps-box { border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; text-align: center; }
+  .gps-loading-box { background: linear-gradient(135deg, #F3E8FF, #EDE4F7); border: 1.5px solid #C4B5D0; }
+  .gps-success-box { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); border: 1.5px solid #86EFAC; }
+  .gps-error-box { background: linear-gradient(135deg, #FEF2F2, #FECACA); border: 1.5px solid #FCA5A5; }
+  .gps-nogps-box { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1.5px solid #FCD34D; }
+
+  .gps-spinner {
+    display: inline-block; width: 36px; height: 36px;
+    border-radius: 50%; border: 3px solid #E8D5F5;
+    border-top-color: var(--primary);
+    animation: spin 1s linear infinite;
+    margin-bottom: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .gps-status-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; justify-content: center; }
+  .gps-check {
+    width: 24px; height: 24px; background: var(--success); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  .gps-coords-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gps-coord-item { background: rgba(255,255,255,0.7); border-radius: 6px; padding: 8px 10px; }
+  .gps-coord-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); margin-bottom: 2px; }
+  .gps-coord-value { font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700; color: var(--text); }
+
+  .gps-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 12px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: all 0.15s ease; margin-top: 10px;
+  }
+  .gps-btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+  .gps-btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+  .gps-btn-warning { background: linear-gradient(135deg, var(--warning), #F59E0B); color: #fff; }
+  .gps-btn:hover { transform: translateY(-1px); }
+  .gps-retry-counter { text-align: center; font-size: 11px; color: var(--text-secondary); margin-top: 6px; }
+  .gps-retry-counter strong { color: var(--danger); }
+
+  .gps-tag {
+    display: inline-block; margin-top: 10px;
+    font-size: 12px; font-weight: 800;
+    padding: 4px 14px; border-radius: 20px; letter-spacing: 0.04em;
+  }
+  .gps-tag-ok { background: rgba(21,128,61,0.08); color: var(--success); }
+  .gps-tag-warn { background: #FEF3C7; border: 1.5px solid var(--warning); color: var(--warning); }
+
+  /* === MODAL === */
+  .modal-overlay {
+    display: none; position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55); z-index: 1000;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px;
+    padding: 28px 24px; max-width: 340px; width: 100%;
+    text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal-icon { font-size: 48px; margin-bottom: 12px; display: block; }
+  .modal-title { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .modal-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .modal-warning {
+    background: #FEF3C7; border: 1px solid #FCD34D;
+    border-radius: 8px; padding: 10px 12px;
+    font-size: 12px; color: #92400E;
+    margin: 12px 0 16px; line-height: 1.4;
+  }
+  .modal-warning strong { color: var(--danger); }
+  .modal-btn {
+    display: block; width: 100%; padding: 12px;
+    border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    cursor: pointer; transition: all 0.15s ease; text-align: center;
+    margin-top: 8px;
+  }
+  .modal-btn-warn { background: linear-gradient(135deg, var(--warning), #F59E0B); color: #fff; }
+  .modal-btn-outline { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
 
   /* === ID REGISTRO === */
   .id-registro-box {
     background: linear-gradient(135deg, #F3E8FF, #EDE4F7);
     border: 2px dashed var(--primary);
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
-    margin-bottom: 14px;
+    border-radius: 10px; padding: 14px 16px;
+    text-align: center; margin-bottom: 14px;
   }
   .id-registro-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
   .id-registro-value { font-family: 'Courier New', monospace; font-size: 16px; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.02em; word-break: break-all; }
@@ -270,7 +202,6 @@
     border-top: 1px dashed rgba(107,45,139,0.3);
   }
   .id-coord-tag { font-family: 'Courier New', monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; }
-  .id-coord-ok { color: var(--success); background: rgba(21,128,61,0.08); }
 
   /* === CATEGORY GRID === */
   .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -287,9 +218,11 @@
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(107,45,139,0.12);
   }
+  .cat-card.disabled {
+    opacity: 0.4; pointer-events: none;
+  }
   .cat-emoji { font-size: 28px; margin-bottom: 6px; display: block; }
   .cat-name { font-size: 13px; font-weight: 700; color: var(--text); }
-  .cat-badge { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
   .cat-form-hint { font-size: 10px; color: var(--text-secondary); margin-top: 4px; }
 
   /* === RECORDS LOG === */
@@ -299,68 +232,55 @@
   }
   .record-item:last-child { border-bottom: none; }
   .record-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .record-dot.completed { background: var(--success); }
-  .record-dot.pending { background: var(--warning); }
-  .record-dot.no-gps { background: var(--warning); border: 2px solid var(--danger); }
+  .record-dot.ok { background: var(--success); }
+  .record-dot.nogps { background: var(--warning); border: 2px solid var(--danger); }
   .record-info { flex: 1; }
   .record-id { font-family: 'Courier New', monospace; font-size: 12px; font-weight: 700; color: var(--primary); }
   .record-detail { font-size: 11px; color: var(--text-secondary); }
-  .record-coords { font-family: 'Courier New', monospace; font-size: 10px; color: #999; }
-  .record-tag-nogps {
-    display: inline-block; font-size: 9px; font-weight: 800;
-    background: #FEF3C7; color: var(--warning);
-    padding: 1px 6px; border-radius: 4px; border: 1px solid #FCD34D;
-  }
   .record-time { font-size: 11px; color: var(--text-secondary); font-family: monospace; }
+  .record-empty { text-align: center; padding: 20px; color: var(--text-secondary); font-size: 13px; }
+
+  /* === TOAST === */
+  .toast {
+    display: none; position: fixed; bottom: 20px; left: 16px; right: 16px;
+    padding: 14px 18px; border-radius: 12px; z-index: 2000;
+    font-size: 13px; font-weight: 600; text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .toast.success { background: var(--success); color: #fff; }
+  .toast.error { background: var(--danger); color: #fff; }
+  .toast.active { display: block; animation: slideUp 0.3s ease-out; }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
 
   /* === FOOTER === */
   .footer { text-align: center; padding: 16px; font-size: 11px; color: var(--text-secondary); }
   .footer strong { color: var(--primary); }
 
-  /* === DEMO === */
-  details.gps-demo { border: none; margin-top: 12px; }
-  details.gps-demo summary {
-    list-style: none; cursor: pointer; font-size: 11px;
-    color: var(--primary); text-align: center; padding: 6px; text-decoration: underline;
+  /* === LOADING OVERLAY === */
+  .loading-overlay {
+    display: none; position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.85); z-index: 900;
+    align-items: center; justify-content: center; flex-direction: column;
   }
-  details.gps-demo summary::-webkit-details-marker { display: none; }
-  .gps-demo-states { display: flex; gap: 6px; justify-content: center; padding: 8px 0; flex-wrap: wrap; }
-  .gps-demo-btn {
-    font-size: 11px; padding: 4px 10px; border-radius: 6px;
-    border: 1.5px solid var(--border); background: #fff;
-    cursor: pointer; font-family: inherit; color: var(--text-secondary);
-    text-decoration: none; display: inline-block; text-align: center;
-  }
-  .gps-demo-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-  /* === ANIMATIONS === */
-  .section { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    .section { animation: fadeUp 0.4s ease-out both; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
-    }
-  }
+  .loading-overlay.active { display: flex; }
+  .loading-overlay .gps-spinner { width: 48px; height: 48px; border-width: 4px; }
+  .loading-overlay p { margin-top: 12px; font-size: 14px; color: var(--primary); font-weight: 600; }
 </style>
 </head>
 <body>
 
-<!-- GPS State radios -->
-<input type="radio" name="gps-state" id="gps-loading">
-<input type="radio" name="gps-state" id="gps-success">
-<input type="radio" name="gps-state" id="gps-error" checked>
-<input type="radio" name="gps-state" id="gps-no-gps">
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
 
-<!-- Retry counter checkboxes -->
-<input type="checkbox" name="retry-count" id="retry-1">
-<input type="checkbox" name="retry-count" id="retry-2">
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="gps-spinner"></div>
+  <p id="loadingText">Cargando datos...</p>
+</div>
 
-<!-- Modal toggle -->
-<input type="checkbox" class="modal-toggle" id="modal-gps">
-
-<!-- Modal: Continuar sin GPS -->
-<div class="modal-overlay">
+<!-- Modal: Sin GPS -->
+<div class="modal-overlay" id="modalGPS">
   <div class="modal-box">
     <span class="modal-icon">📍❌</span>
     <div class="modal-title">Sin señal GPS</div>
@@ -368,22 +288,16 @@
     <div class="modal-warning">
       <strong>⚠️ Importante:</strong> Este registro se guardará como <strong>"SIN GPS"</strong> en la base de datos y será identificado para revisión posterior.
     </div>
-    <label for="gps-no-gps" class="modal-btn-continue">
-      ⚠️ Continuar sin GPS
-    </label>
-    <label for="modal-gps" class="modal-btn-retry">
-      Cerrar
-    </label>
+    <button class="modal-btn modal-btn-warn" onclick="continuarSinGPS()">⚠️ Continuar sin GPS</button>
+    <button class="modal-btn modal-btn-outline" onclick="cerrarModal()">Cerrar</button>
   </div>
 </div>
-
-<div class="gps-wrap">
 
 <!-- ===== HEADER ===== -->
 <div class="header">
   <div class="header-badge">Canal Moderno</div>
   <h1>MT Trade Ejecución</h1>
-  <p>Registro de Visita &amp; Auditoría de Categorías · v4.0</p>
+  <p>Registro de Visita &amp; Auditoría de Categorías · v5.0</p>
 </div>
 
 <!-- ===== GPS SECTION ===== -->
@@ -392,80 +306,8 @@
     <div class="section-icon">📍</div>
     <div class="section-title">Ubicación GPS</div>
   </div>
-  <div class="section-body">
-
-    <!-- LOADING -->
-    <div class="gps-loading">
-      <div class="gps-spinner"></div>
-      <div class="gps-loading-text">
-        <strong>Obteniendo ubicación...</strong>
-        Por favor espera mientras se capturan las coordenadas
-      </div>
-    </div>
-
-    <!-- SUCCESS -->
-    <div class="gps-success">
-      <div class="gps-coords-box">
-        <div class="gps-status-row">
-          <div class="gps-check">✓</div>
-          <div class="gps-status-text">Ubicación obtenida correctamente</div>
-        </div>
-        <div class="gps-coords-grid">
-          <div class="gps-coord-item">
-            <div class="gps-coord-label">Latitud</div>
-            <div class="gps-coord-value">25.6866</div>
-          </div>
-          <div class="gps-coord-item">
-            <div class="gps-coord-label">Longitud</div>
-            <div class="gps-coord-value">-100.3161</div>
-          </div>
-        </div>
-        <div class="gps-accuracy">Precisión: <strong>±12m</strong></div>
-      </div>
-      <label for="gps-loading" class="gps-update-label">🔄 Actualizar Ubicación</label>
-    </div>
-
-    <!-- ERROR -->
-    <div class="gps-error">
-      <div class="gps-error-box">
-        <span class="gps-error-icon">⚠️</span>
-        <div class="gps-error-title">No se pudo obtener la ubicación</div>
-        <div class="gps-error-msg">Verifica que el GPS esté activado y que hayas dado permiso de ubicación al navegador.</div>
-      </div>
-      <div class="retry-btn-area">
-        <label for="gps-loading" class="gps-retry-label">🔄 Reintentar</label>
-        <div class="gps-retry-counter">Intentos restantes: <strong>2</strong></div>
-      </div>
-      <div class="retry-exhausted">
-        <label for="modal-gps" class="gps-retry-label" style="background: linear-gradient(135deg, var(--warning), #F59E0B);">
-          ⚠️ 3 intentos fallidos — Ver opciones
-        </label>
-        <div class="gps-retry-counter">Se agotaron los reintentos de GPS</div>
-      </div>
-    </div>
-
-    <!-- NO GPS -->
-    <div class="gps-no-gps">
-      <div class="gps-no-gps-box">
-        <span class="gps-no-gps-icon">📍⚠️</span>
-        <div class="gps-no-gps-title">Registro sin coordenadas GPS</div>
-        <div class="gps-no-gps-msg">Este registro se identificará como <strong>"SIN GPS"</strong> en la base de datos para revisión posterior.</div>
-        <span class="gps-no-gps-tag">⚠️ SIN GPS — 3 intentos fallidos</span>
-      </div>
-    </div>
-
-    <!-- Demo -->
-    <details class="gps-demo">
-      <summary>Ver estados GPS (demo)</summary>
-      <div class="gps-demo-states">
-        <label for="gps-loading" class="gps-demo-btn">⏳ Cargando</label>
-        <label for="gps-success" class="gps-demo-btn">✅ Éxito</label>
-        <label for="gps-error" class="gps-demo-btn">❌ Error</label>
-        <label for="gps-no-gps" class="gps-demo-btn">⚠️ Sin GPS</label>
-        <label for="modal-gps" class="gps-demo-btn">💬 Modal</label>
-      </div>
-    </details>
-
+  <div class="section-body" id="gpsContainer">
+    <!-- Se llena dinámicamente por JS -->
   </div>
 </div>
 
@@ -478,33 +320,29 @@
   <div class="section-body">
     <div class="field">
       <label class="field-label">Regional</label>
-      <select class="field-select">
-        <option>-- Selecciona Regional --</option>
-        <option>Alejandro Ramírez Rojas</option>
-        <option>Diego García</option>
-        <option>Eduardo Escobar</option>
-        <option>Hector Adrian Gutierrez Silva</option>
-        <option>Irving Gomez</option>
-        <option>Jesus Armando Gomez</option>
-        <option>Uriel Solis</option>
+      <select class="field-select" id="selRegional" onchange="onRegionalChange()">
+        <option value="">-- Cargando Regionales... --</option>
       </select>
     </div>
     <div class="field">
       <label class="field-label">Líder de Territorio</label>
-      <select class="field-select">
-        <option>-- Primero selecciona Regional --</option>
+      <select class="field-select" id="selTerritorio" onchange="onTerritorioChange()" disabled>
+        <option value="">-- Primero selecciona Regional --</option>
       </select>
     </div>
     <div class="field">
       <label class="field-label">Ruta MSM Asignada</label>
-      <select class="field-select">
-        <option>-- Primero selecciona Líder --</option>
+      <select class="field-select" id="selRuta" onchange="onRutaChange()" disabled>
+        <option value="">-- Primero selecciona Líder --</option>
       </select>
     </div>
     <div class="field">
       <label class="field-label">ID Mercaderista</label>
-      <input type="text" class="field-input" placeholder="8 dígitos numéricos" maxlength="8">
-      <div class="field-hint">Debe contener exactamente 8 dígitos</div>
+      <input type="text" class="field-input" id="inputIdMercaderista" placeholder="Se llena automáticamente" readonly>
+    </div>
+    <div class="field">
+      <label class="field-label">Mercaderista</label>
+      <input type="text" class="field-input" id="inputMercaderista" placeholder="Se llena automáticamente" readonly>
     </div>
   </div>
 </div>
@@ -518,22 +356,19 @@
   <div class="section-body">
     <div class="field">
       <label class="field-label">Cadena</label>
-      <select class="field-select">
-        <option>-- Primero selecciona Ruta --</option>
+      <select class="field-select" id="selCadena" onchange="onCadenaChange()" disabled>
+        <option value="">-- Primero selecciona Ruta --</option>
       </select>
     </div>
     <div class="field">
       <label class="field-label">Sucursal / PDV</label>
-      <select class="field-select">
-        <option>-- Primero selecciona Cadena --</option>
+      <select class="field-select" id="selSucursal" onchange="onSucursalChange()" disabled>
+        <option value="">-- Primero selecciona Cadena --</option>
       </select>
     </div>
     <div class="field">
       <label class="field-label">Formato</label>
-      <select class="field-select" disabled>
-        <option>-- Se llena automáticamente --</option>
-      </select>
-      <div class="field-hint">Se asigna según la sucursal seleccionada</div>
+      <input type="text" class="field-input" id="inputFormato" placeholder="Se llena automáticamente" readonly>
     </div>
   </div>
 </div>
@@ -546,15 +381,10 @@
   </div>
   <div class="section-body">
     <div class="id-registro-box">
-      <div class="id-registro-label">ID Registro Generado</div>
-      <div class="id-registro-value">MT-LEO4-20261209-1246-001</div>
+      <div class="id-registro-label">ID Registro</div>
+      <div class="id-registro-value" id="idRegistroDisplay">Pendiente de generar...</div>
       <div class="id-registro-note">Formato: MT-{RUTA}-{YYYYMMDD}-{HHMM}-{consecutivo}</div>
-      <div class="id-registro-coords">
-        <span class="id-coord-tag id-coord-ok">📍 25.6866, -100.3161</span>
-      </div>
-    </div>
-    <div class="field-hint" style="text-align:center;">
-      El ID + coordenadas (o estatus SIN GPS) se pre-llenan automáticamente en cada Form y se guardan en el Google Sheet central.
+      <div class="id-registro-coords" id="idCoordsDisplay"></div>
     </div>
   </div>
 </div>
@@ -566,40 +396,35 @@
     <div class="section-title">Paso 3: Categoría a Auditar</div>
   </div>
   <div class="section-body">
-    <div class="cat-grid">
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHp-dct534FgIPOvP2SuV0f28g4wCQPp6MHyR057t7WoCQvg/viewform?usp=pp_url&entry.1917788816=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
-        <div class="cat-badge"></div>
+    <div class="cat-grid" id="catGrid">
+      <div class="cat-card disabled" data-cat="Quesos" onclick="seleccionarCategoria(this)">
         <span class="cat-emoji">🧀</span>
         <div class="cat-name">Quesos</div>
-        <div class="cat-form-hint">Abre Form con ID</div>
-      </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdsRWHixDWQVosviUg6MazD3Yw_4luvQYjWp_m-sZS0ngoEjw/viewform?usp=pp_url&entry.1116722741=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
-        <div class="cat-badge"></div>
+        <div class="cat-form-hint">Selecciona para auditar</div>
+      </div>
+      <div class="cat-card disabled" data-cat="Galletas" onclick="seleccionarCategoria(this)">
         <span class="cat-emoji">🍪</span>
         <div class="cat-name">Galletas</div>
-        <div class="cat-form-hint">Abre Form con ID</div>
-      </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdm-7VE4BORoJUjhctwHG6xbzmBW-Dt1YpfaKl58dzWZ6l7AQ/viewform?usp=pp_url&entry.210125969=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
-        <div class="cat-badge"></div>
+        <div class="cat-form-hint">Selecciona para auditar</div>
+      </div>
+      <div class="cat-card disabled" data-cat="Confitería" onclick="seleccionarCategoria(this)">
         <span class="cat-emoji">🍬</span>
         <div class="cat-name">Confitería</div>
-        <div class="cat-form-hint">Abre Form con ID</div>
-      </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpIaSEY9bqyOHc-Ms9ct8x3gpcbSjNajR_-J6Zf0dEghuPfw/viewform?usp=pp_url&entry.1476284216=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
-        <div class="cat-badge"></div>
+        <div class="cat-form-hint">Selecciona para auditar</div>
+      </div>
+      <div class="cat-card disabled" data-cat="Bebidas en Polvo" onclick="seleccionarCategoria(this)">
         <span class="cat-emoji">🥤</span>
         <div class="cat-name">Bebidas en Polvo</div>
-        <div class="cat-form-hint">Abre Form con ID</div>
-      </a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfe-DM_CKfejUOKtCJ7N_vjPsczrdC-stZ1ElBB83I0UGgcKQ/viewform?usp=pp_url&entry.950832980=MT-LEO4-20261209-1246-001" class="cat-card" target="_blank">
-        <div class="cat-badge"></div>
+        <div class="cat-form-hint">Selecciona para auditar</div>
+      </div>
+      <div class="cat-card disabled" data-cat="Línea de Cajas" onclick="seleccionarCategoria(this)">
         <span class="cat-emoji">🛒</span>
         <div class="cat-name">Línea de Cajas</div>
-        <div class="cat-form-hint">Abre Form con ID</div>
-      </a>
+        <div class="cat-form-hint">Selecciona para auditar</div>
+      </div>
     </div>
     <div class="field-hint" style="text-align:center; margin-top:12px;">
-      Al seleccionar una categoría se abre el Form con el ID Registro pre-llenado
+      Completa los pasos 1 y 2 para habilitar las categorías
     </div>
   </div>
 </div>
@@ -610,44 +435,481 @@
     <div class="section-icon">🕒</div>
     <div class="section-title">Registros del Día</div>
   </div>
-  <div class="section-body">
-    <div class="record-item">
-      <div class="record-dot completed"></div>
-      <div class="record-info">
-        <div class="record-id">MT-LEO4-20261209-0830-001</div>
-        <div class="record-detail">Bodega Aurrera Suc 1086 · 🧀✓ 🍪✓ 🍬✓ 🥤✓ 🛒✓</div>
-        <div class="record-coords">📍 25.6866, -100.3161 · GPS: ✅ OK</div>
-      </div>
-      <div class="record-time">08:30</div>
-    </div>
-    <div class="record-item">
-      <div class="record-dot pending"></div>
-      <div class="record-info">
-        <div class="record-id">MT-LEO4-20261209-1015-002</div>
-        <div class="record-detail">Supercenter Suc 2340 · 🧀✓ 🍪✓ 🍬⏳ 🥤⏳ 🛒⏳</div>
-        <div class="record-coords">📍 25.6901, -100.3205 · GPS: ✅ OK</div>
-      </div>
-      <div class="record-time">10:15</div>
-    </div>
-    <div class="record-item">
-      <div class="record-dot no-gps"></div>
-      <div class="record-info">
-        <div class="record-id">MT-MTY2-20261209-1145-003</div>
-        <div class="record-detail">Soriana Hiper Suc 450 · 🧀✓ 🍪⏳ 🍬⏳ 🥤⏳ 🛒⏳</div>
-        <div class="record-coords"><span class="record-tag-nogps">⚠️ SIN GPS</span> 3 intentos fallidos</div>
-      </div>
-      <div class="record-time">11:45</div>
-    </div>
+  <div class="section-body" id="registrosContainer">
+    <div class="record-empty">Sin registros hoy. Completa una auditoría para ver tu avance.</div>
   </div>
 </div>
 
 <!-- ===== FOOTER ===== -->
 <div class="footer">
-  <strong>MT Trade Ejecución</strong> • v4.0<br>
+  <strong>MT Trade Ejecución</strong> • v5.0<br>
   Mondelēz · Trade Ejecución
 </div>
 
-</div><!-- /gps-wrap -->
+<script>
+// ============================================
+// CONFIGURACIÓN
+// ============================================
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzK2PeFq4wbqZEUzRFOQ9DRj_kCdcw3rx5EBPw5TFIfYJPQbJlpZDLDyHHM-D-PaBKN/exec';
+
+// URLs de Google Forms por categoría
+// ⚠️ Reemplaza con tus URLs reales y el parámetro entry correcto
+const FORM_URLS = {
+  'Quesos': 'https://docs.google.com/forms/d/e/1FAIpQLSfHp-dct534FgIPOvP2SuV0f28g4wCQPp6MHyR057t7WoCQvg/viewform?usp=pp_url&entry.1917788816=',
+  'Galletas': 'https://docs.google.com/forms/d/e/1FAIpQLSdsRWHixDWQVosviUg6MazD3Yw_4luvQYjWp_m-sZS0ngoEjw/viewform?usp=pp_url&entry.1116722741=',
+  'Confitería': 'https://docs.google.com/forms/d/e/1FAIpQLSdm-7VE4BORoJUjhctwHG6xbzmBW-Dt1YpfaKl58dzWZ6l7AQ/viewform?usp=pp_url&entry.210125969=',
+  'Bebidas en Polvo': 'https://docs.google.com/forms/d/e/1FAIpQLSdpIaSEY9bqyOHc-Ms9ct8x3gpcbSjNajR_-J6Zf0dEghuPfw/viewform?usp=pp_url&entry.1476284216=',
+  'Línea de Cajas': 'https://docs.google.com/forms/d/e/1FAIpQLSfe-DM_CKfejUOKtCJ7N_vjPsczrdC-stZ1ElBB83I0UGgcKQ/viewform?usp=pp_url&entry.950832980='
+};
+
+// ============================================
+// ESTADO GLOBAL
+// ============================================
+let gpsData = { lat: null, lon: null, status: 'PENDIENTE', intentos: 0 };
+let datosSucursal = {};
+let registrosDelDia = [];
+
+// ============================================
+// INICIALIZACIÓN
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+  iniciarGPS();
+  cargarRegionales();
+});
+
+// ============================================
+// GPS
+// ============================================
+function iniciarGPS() {
+  gpsData.intentos++;
+  renderGPSLoading();
+
+  if (!navigator.geolocation) {
+    gpsData.status = 'SIN GPS';
+    renderGPSError('Tu navegador no soporta geolocalización.');
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      gpsData.lat = pos.coords.latitude;
+      gpsData.lon = pos.coords.longitude;
+      gpsData.status = 'OK';
+      renderGPSSuccess();
+    },
+    function(err) {
+      if (gpsData.intentos >= 3) {
+        document.getElementById('modalGPS').classList.add('active');
+        renderGPSError('Se agotaron los 3 intentos.');
+      } else {
+        renderGPSError('Verifica que el GPS esté activado y que hayas dado permiso de ubicación.');
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+function reintentarGPS() {
+  if (gpsData.intentos >= 3) {
+    document.getElementById('modalGPS').classList.add('active');
+    return;
+  }
+  iniciarGPS();
+}
+
+function continuarSinGPS() {
+  gpsData.status = 'SIN GPS';
+  gpsData.lat = null;
+  gpsData.lon = null;
+  document.getElementById('modalGPS').classList.remove('active');
+  renderGPSNoGPS();
+}
+
+function cerrarModal() {
+  document.getElementById('modalGPS').classList.remove('active');
+}
+
+function renderGPSLoading() {
+  document.getElementById('gpsContainer').innerHTML =
+    '<div class="gps-box gps-loading-box">' +
+      '<div class="gps-spinner"></div>' +
+      '<div style="font-size:14px;font-weight:700;color:var(--primary);">Obteniendo ubicación...</div>' +
+      '<div style="font-size:12px;color:var(--text-secondary);">Intento ' + gpsData.intentos + ' de 3</div>' +
+    '</div>';
+}
+
+function renderGPSSuccess() {
+  var c = document.getElementById('gpsContainer');
+  c.innerHTML =
+    '<div class="gps-box gps-success-box">' +
+      '<div class="gps-status-row">' +
+        '<div class="gps-check">✓</div>' +
+        '<span style="font-size:14px;font-weight:700;color:var(--success);">Ubicación obtenida correctamente</span>' +
+      '</div>' +
+      '<div class="gps-coords-grid">' +
+        '<div class="gps-coord-item"><div class="gps-coord-label">Latitud</div><div class="gps-coord-value">' + gpsData.lat.toFixed(6) + '</div></div>' +
+        '<div class="gps-coord-item"><div class="gps-coord-label">Longitud</div><div class="gps-coord-value">' + gpsData.lon.toFixed(6) + '</div></div>' +
+      '</div>' +
+      '<span class="gps-tag gps-tag-ok">📍 GPS OK · Intento ' + gpsData.intentos + '</span>' +
+    '</div>' +
+    '<button class="gps-btn gps-btn-outline" onclick="gpsData.intentos=0;iniciarGPS();">🔄 Actualizar Ubicación</button>';
+}
+
+function renderGPSError(msg) {
+  var restantes = 3 - gpsData.intentos;
+  var btnHTML = '';
+  if (restantes > 0) {
+    btnHTML = '<button class="gps-btn gps-btn-primary" onclick="reintentarGPS()">🔄 Reintentar</button>' +
+              '<div class="gps-retry-counter">Intentos restantes: <strong>' + restantes + '</strong></div>';
+  } else {
+    btnHTML = '<button class="gps-btn gps-btn-warning" onclick="document.getElementById(\'modalGPS\').classList.add(\'active\');">⚠️ 3 intentos fallidos — Ver opciones</button>' +
+              '<div class="gps-retry-counter">Se agotaron los reintentos de GPS</div>';
+  }
+  document.getElementById('gpsContainer').innerHTML =
+    '<div class="gps-box gps-error-box">' +
+      '<span style="font-size:28px;display:block;">⚠️</span>' +
+      '<div style="font-size:14px;font-weight:700;color:var(--danger);margin-bottom:4px;">No se pudo obtener la ubicación</div>' +
+      '<div style="font-size:12px;color:var(--text-secondary);">' + msg + '</div>' +
+    '</div>' + btnHTML;
+}
+
+function renderGPSNoGPS() {
+  document.getElementById('gpsContainer').innerHTML =
+    '<div class="gps-box gps-nogps-box">' +
+      '<span style="font-size:28px;display:block;">📍⚠️</span>' +
+      '<div style="font-size:14px;font-weight:700;color:var(--warning);">Registro sin coordenadas GPS</div>' +
+      '<div style="font-size:12px;color:var(--text-secondary);">Este registro se identificará como "SIN GPS" en la base de datos.</div>' +
+      '<span class="gps-tag gps-tag-warn">⚠️ SIN GPS — 3 intentos fallidos</span>' +
+    '</div>';
+}
+
+// ============================================
+// API CALLS
+// ============================================
+function apiGet(action, params) {
+  var url = WEB_APP_URL + '?action=' + action;
+  if (params) {
+    for (var key in params) {
+      url += '&' + key + '=' + encodeURIComponent(params[key]);
+    }
+  }
+  return fetch(url).then(function(r) { return r.json(); });
+}
+
+function apiPost(data) {
+  return fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(data)
+  }).then(function(r) { return r.json(); });
+}
+
+// ============================================
+// CASCADA DINÁMICA
+// ============================================
+function cargarRegionales() {
+  apiGet('getRegionales').then(function(data) {
+    var sel = document.getElementById('selRegional');
+    sel.innerHTML = '<option value="">-- Selecciona Regional --</option>';
+    data.regionales.forEach(function(r) {
+      sel.innerHTML += '<option value="' + r + '">' + r + '</option>';
+    });
+  }).catch(function() {
+    showToast('Error al cargar regionales', 'error');
+  });
+}
+
+function onRegionalChange() {
+  var regional = document.getElementById('selRegional').value;
+  var selT = document.getElementById('selTerritorio');
+  var selR = document.getElementById('selRuta');
+  var selC = document.getElementById('selCadena');
+  var selS = document.getElementById('selSucursal');
+
+  // Reset dependientes
+  selT.innerHTML = '<option value="">-- Cargando... --</option>';
+  selT.disabled = true;
+  selR.innerHTML = '<option value="">-- Primero selecciona Líder --</option>';
+  selR.disabled = true;
+  selC.innerHTML = '<option value="">-- Primero selecciona Ruta --</option>';
+  selC.disabled = true;
+  selS.innerHTML = '<option value="">-- Primero selecciona Cadena --</option>';
+  selS.disabled = true;
+  resetMercaderista();
+  resetFormato();
+  deshabilitarCategorias();
+
+  if (!regional) return;
+
+  apiGet('getTerritorios', { regional: regional }).then(function(data) {
+    selT.innerHTML = '<option value="">-- Selecciona Líder de Territorio --</option>';
+    data.territorios.forEach(function(t) {
+      selT.innerHTML += '<option value="' + t.territorio + '">' + t.territorio + ' — ' + t.nombreLT + '</option>';
+    });
+    selT.disabled = false;
+  });
+}
+
+function onTerritorioChange() {
+  var territorio = document.getElementById('selTerritorio').value;
+  var selR = document.getElementById('selRuta');
+  var selC = document.getElementById('selCadena');
+  var selS = document.getElementById('selSucursal');
+
+  selR.innerHTML = '<option value="">-- Cargando... --</option>';
+  selR.disabled = true;
+  selC.innerHTML = '<option value="">-- Primero selecciona Ruta --</option>';
+  selC.disabled = true;
+  selS.innerHTML = '<option value="">-- Primero selecciona Cadena --</option>';
+  selS.disabled = true;
+  resetMercaderista();
+  resetFormato();
+  deshabilitarCategorias();
+
+  if (!territorio) return;
+
+  apiGet('getRutas', { territorio: territorio }).then(function(data) {
+    selR.innerHTML = '<option value="">-- Selecciona Ruta MSM --</option>';
+    data.rutas.forEach(function(r) {
+      selR.innerHTML += '<option value="' + r + '">' + r + '</option>';
+    });
+    selR.disabled = false;
+  });
+}
+
+function onRutaChange() {
+  var ruta = document.getElementById('selRuta').value;
+  var selC = document.getElementById('selCadena');
+  var selS = document.getElementById('selSucursal');
+
+  selC.innerHTML = '<option value="">-- Cargando... --</option>';
+  selC.disabled = true;
+  selS.innerHTML = '<option value="">-- Primero selecciona Cadena --</option>';
+  selS.disabled = true;
+  resetFormato();
+  deshabilitarCategorias();
+
+  if (!ruta) { resetMercaderista(); return; }
+
+  // Cargar cadenas y mercaderista en paralelo
+  apiGet('getCadenas', { ruta: ruta }).then(function(data) {
+    selC.innerHTML = '<option value="">-- Selecciona Cadena --</option>';
+    data.cadenas.forEach(function(c) {
+      selC.innerHTML += '<option value="' + c + '">' + c + '</option>';
+    });
+    selC.disabled = false;
+  });
+
+  apiGet('getMercaderista', { ruta: ruta }).then(function(data) {
+    document.getElementById('inputIdMercaderista').value = data.idMercaderista || '';
+    document.getElementById('inputMercaderista').value = data.mercaderista || '';
+  });
+}
+
+function onCadenaChange() {
+  var ruta = document.getElementById('selRuta').value;
+  var cadena = document.getElementById('selCadena').value;
+  var selS = document.getElementById('selSucursal');
+
+  selS.innerHTML = '<option value="">-- Cargando... --</option>';
+  selS.disabled = true;
+  resetFormato();
+  deshabilitarCategorias();
+
+  if (!cadena) return;
+
+  apiGet('getSucursales', { ruta: ruta, cadena: cadena }).then(function(data) {
+    selS.innerHTML = '<option value="">-- Selecciona Sucursal --</option>';
+    data.sucursales.forEach(function(s) {
+      selS.innerHTML += '<option value="' + s.store + '">' + s.store + '</option>';
+    });
+    selS.disabled = false;
+  });
+}
+
+function onSucursalChange() {
+  var ruta = document.getElementById('selRuta').value;
+  var store = document.getElementById('selSucursal').value;
+
+  deshabilitarCategorias();
+
+  if (!store) { resetFormato(); return; }
+
+  apiGet('getDatosSucursal', { ruta: ruta, store: store }).then(function(data) {
+    datosSucursal = data;
+    document.getElementById('inputFormato').value = data.formato || '';
+    habilitarCategorias();
+    generarIDRegistro();
+  });
+}
+
+function resetMercaderista() {
+  document.getElementById('inputIdMercaderista').value = '';
+  document.getElementById('inputMercaderista').value = '';
+}
+
+function resetFormato() {
+  document.getElementById('inputFormato').value = '';
+  datosSucursal = {};
+}
+
+// ============================================
+// ID REGISTRO
+// ============================================
+function generarIDRegistro() {
+  var ruta = document.getElementById('selRuta').value;
+  var now = new Date();
+  var fecha = now.getFullYear() +
+    String(now.getMonth() + 1).padStart(2, '0') +
+    String(now.getDate()).padStart(2, '0');
+  var hora = String(now.getHours()).padStart(2, '0') +
+    String(now.getMinutes()).padStart(2, '0');
+
+  apiGet('getConsecutivo', { ruta: ruta, fecha: fecha }).then(function(data) {
+    var id = 'MT-' + ruta + '-' + fecha + '-' + hora + '-' + data.consecutivo;
+    document.getElementById('idRegistroDisplay').textContent = id;
+
+    // Mostrar coords
+    var coordsDiv = document.getElementById('idCoordsDisplay');
+    if (gpsData.status === 'OK') {
+      coordsDiv.innerHTML = '<span class="id-coord-tag" style="color:var(--success);background:rgba(21,128,61,0.08);">📍 ' + gpsData.lat.toFixed(4) + ', ' + gpsData.lon.toFixed(4) + '</span>';
+    } else if (gpsData.status === 'SIN GPS') {
+      coordsDiv.innerHTML = '<span class="id-coord-tag" style="color:var(--warning);background:#FEF3C7;">⚠️ SIN GPS</span>';
+    }
+  });
+}
+
+// ============================================
+// CATEGORÍAS
+// ============================================
+function habilitarCategorias() {
+  document.querySelectorAll('.cat-card').forEach(function(card) {
+    card.classList.remove('disabled');
+  });
+}
+
+function deshabilitarCategorias() {
+  document.querySelectorAll('.cat-card').forEach(function(card) {
+    card.classList.add('disabled');
+  });
+  document.getElementById('idRegistroDisplay').textContent = 'Pendiente de generar...';
+  document.getElementById('idCoordsDisplay').innerHTML = '';
+}
+
+function seleccionarCategoria(card) {
+  var categoria = card.getAttribute('data-cat');
+  var idRegistro = document.getElementById('idRegistroDisplay').textContent;
+
+  if (idRegistro === 'Pendiente de generar...') {
+    showToast('Completa los pasos 1 y 2 primero', 'error');
+    return;
+  }
+
+  // Guardar registro en Sheet
+  var registro = {
+    action: 'guardarRegistro',
+    timestamp: new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' }),
+    idRegistro: idRegistro,
+    regional: document.getElementById('selRegional').value,
+    territorio: document.getElementById('selTerritorio').value.split(' — ')[0],
+    nombreLT: document.getElementById('selTerritorio').value.split(' — ')[1] || '',
+    rutaMSM: document.getElementById('selRuta').value,
+    idMercaderista: document.getElementById('inputIdMercaderista').value,
+    mercaderista: document.getElementById('inputMercaderista').value,
+    cadena: document.getElementById('selCadena').value,
+    sucursal: document.getElementById('selSucursal').value,
+    idStore: datosSucursal.idStore || '',
+    formato: datosSucursal.formato || '',
+    latitud: gpsData.lat || '',
+    longitud: gpsData.lon || '',
+    gpsStatus: gpsData.status,
+    intentosGPS: gpsData.intentos,
+    categoria: categoria,
+    ciudad: datosSucursal.ciudad || '',
+    estado: datosSucursal.estado || '',
+    clusterMSM: datosSucursal.clusterMSM || '',
+    holding: datosSucursal.holding || ''
+  };
+
+  showLoading('Guardando registro...');
+
+  apiPost(registro).then(function(resp) {
+    hideLoading();
+    if (resp.success) {
+      showToast('✅ ' + categoria + ' registrada — Abriendo Form...', 'success');
+      agregarRegistroLocal(registro);
+
+      // Abrir Form con ID pre-llenado
+      var formUrl = FORM_URLS[categoria];
+      if (formUrl) {
+        setTimeout(function() {
+          window.open(formUrl + encodeURIComponent(idRegistro), '_blank');
+        }, 500);
+      }
+    } else {
+      showToast('Error: ' + (resp.error || 'No se pudo guardar'), 'error');
+    }
+  }).catch(function() {
+    hideLoading();
+    showToast('Error de conexión. Verifica tu internet.', 'error');
+  });
+}
+
+// ============================================
+// REGISTROS DEL DÍA (local)
+// ============================================
+function agregarRegistroLocal(reg) {
+  registrosDelDia.push(reg);
+  renderRegistros();
+}
+
+function renderRegistros() {
+  var container = document.getElementById('registrosContainer');
+  if (registrosDelDia.length === 0) {
+    container.innerHTML = '<div class="record-empty">Sin registros hoy. Completa una auditoría para ver tu avance.</div>';
+    return;
+  }
+
+  var html = '';
+  registrosDelDia.forEach(function(r) {
+    var dotClass = r.gpsStatus === 'OK' ? 'ok' : 'nogps';
+    var gpsLabel = r.gpsStatus === 'OK' ? '📍 GPS OK' : '⚠️ SIN GPS';
+    var hora = r.timestamp.split(' ')[1] || '';
+    var catEmojis = { 'Quesos': '🧀', 'Galletas': '🍪', 'Confitería': '🍬', 'Bebidas en Polvo': '🥤', 'Línea de Cajas': '🛒' };
+
+    html += '<div class="record-item">' +
+      '<div class="record-dot ' + dotClass + '"></div>' +
+      '<div class="record-info">' +
+        '<div class="record-id">' + r.idRegistro + '</div>' +
+        '<div class="record-detail">' + r.sucursal + ' · ' + (catEmojis[r.categoria] || '') + ' ' + r.categoria + '</div>' +
+        '<div style="font-family:monospace;font-size:10px;color:#999;">' + gpsLabel + '</div>' +
+      '</div>' +
+      '<div class="record-time">' + hora + '</div>' +
+    '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+// ============================================
+// UTILIDADES
+// ============================================
+function showToast(msg, type) {
+  var toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast ' + type + ' active';
+  setTimeout(function() { toast.classList.remove('active'); }, 3000);
+}
+
+function showLoading(text) {
+  document.getElementById('loadingText').textContent = text;
+  document.getElementById('loadingOverlay').classList.add('active');
+}
+
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('active');
+}
+</script>
 
 </body>
 </html>
